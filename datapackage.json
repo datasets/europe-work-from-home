@@ -1,0 +1,194 @@
+{
+  "name": "europe-work-from-home",
+  "title": "Working from Home in European Countries since 1992",
+  "description": "Working from home in the EU has shifted from full-time to part-time since the pandemic: 9% of employed people usually worked from home in 2025, down from 13% in 2021, while 14% did so sometimes, up from 9% in 2019. Almost one worker in four now works from home at least some of the time. The share of employed people aged 15 to 64 who work from home usually, sometimes or never, by European country since 1992, from Eurostat's Labour Force Survey. Updated annually.",
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "path": "https://creativecommons.org/licenses/by/4.0/",
+      "title": "Creative Commons Attribution 4.0 (Eurostat reuse policy, Commission Decision 2011/833/EU)"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Eurostat, Employed persons working from home as a percentage of the total employment, by sex, age and professional status (lfsa_ehomp), EU Labour Force Survey",
+      "path": "https://ec.europa.eu/eurostat/databrowser/view/lfsa_ehomp/default/table"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "annual",
+    "workflow": ".github/workflows/update.yml"
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "name": "work-from-home",
+      "path": "data/work-from-home.csv",
+      "title": "Share of employed people working from home, by country",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "geo_code",
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "geo_code",
+            "type": "string",
+            "description": "Eurostat geography code (EL is Greece; EU27_2020 the EU of 27, EA21 the euro area of 21)."
+          },
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Country or area name."
+          },
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year of the Labour Force Survey."
+          },
+          {
+            "name": "usually_pct",
+            "type": "number",
+            "description": "Employed people aged 15 to 64 who usually work from home, per cent of all employed people aged 15 to 64."
+          },
+          {
+            "name": "sometimes_pct",
+            "type": "number",
+            "description": "Employed people aged 15 to 64 who sometimes work from home, per cent."
+          },
+          {
+            "name": "never_pct",
+            "type": "number",
+            "description": "Employed people aged 15 to 64 who never work from home, per cent."
+          },
+          {
+            "name": "usually_women_pct",
+            "type": "number",
+            "description": "Employed women aged 15 to 64 who usually work from home, per cent of employed women."
+          },
+          {
+            "name": "usually_men_pct",
+            "type": "number",
+            "description": "Employed men aged 15 to 64 who usually work from home, per cent of employed men."
+          },
+          {
+            "name": "notes",
+            "type": "string",
+            "description": "Eurostat's flags for the year (total figures): break in series, definition differs, low reliability."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "eu-wfh",
+      "title": "Since 2021, fewer EU workers usually work from home and more do so sometimes",
+      "description": "Share of employed people aged 15 to 64 in the EU (27 countries) who usually and who sometimes work from home, per cent, since 2002 (Eurostat, Labour Force Survey; series break in 2021).",
+      "resources": [
+        "work-from-home"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 320,
+        "transform": [
+          {
+            "filter": "datum.geo_code == 'EU27_2020'"
+          },
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "fold": [
+              "usually_pct",
+              "sometimes_pct"
+            ],
+            "as": [
+              "k",
+              "v"
+            ]
+          },
+          {
+            "filter": "datum.v != null && datum.v !== ''"
+          },
+          {
+            "calculate": "toNumber(datum.v)",
+            "as": "pct"
+          },
+          {
+            "calculate": "datum.k == 'usually_pct' ? 'Usually' : 'Sometimes'",
+            "as": "Works from home"
+          }
+        ],
+        "mark": {
+          "type": "line",
+          "strokeWidth": 2.5,
+          "point": {
+            "size": 18
+          }
+        },
+        "encoding": {
+          "x": {
+            "field": "yr",
+            "type": "quantitative",
+            "scale": {
+              "domainMin": 2002,
+              "nice": false
+            },
+            "axis": {
+              "title": null,
+              "format": "d",
+              "tickCount": 12
+            }
+          },
+          "y": {
+            "field": "pct",
+            "type": "quantitative",
+            "scale": {
+              "domainMin": 0
+            },
+            "axis": {
+              "title": "Share of employed people (%)"
+            }
+          },
+          "color": {
+            "field": "Works from home",
+            "type": "nominal",
+            "scale": {
+              "domain": [
+                "Usually",
+                "Sometimes"
+              ],
+              "range": [
+                "#111827",
+                "#c2410c"
+              ]
+            }
+          },
+          "tooltip": [
+            {
+              "field": "Works from home"
+            },
+            {
+              "field": "yr",
+              "type": "quantitative",
+              "format": "d",
+              "title": "Year"
+            },
+            {
+              "field": "pct",
+              "type": "quantitative",
+              "format": ".1f",
+              "title": "%"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
