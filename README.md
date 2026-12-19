@@ -2,15 +2,15 @@ Working from home in the EU has shifted from full-time to part-time since the pa
 
 ## What stands out
 
-- **The Netherlands leads by far**: 52% of Dutch workers worked from home at least sometimes in 2025, ahead of Sweden (45%), Luxembourg (43%) and Finland (42%).
-- **In Romania and Bulgaria hardly anyone does**: 4% or less worked from home even occasionally. In Italy it was 8%, against 35% in France and 25% in Germany.
+- **The Netherlands leads by far**: 52% of Dutch workers worked from home at least sometimes in 2025; among EU countries Sweden (45%), Luxembourg (43%) and Finland (42%) come next.
+- **In Romania and Bulgaria hardly anyone does**: 4% or less worked from home even occasionally. In Italy it was 8%, against 36% in France and 25% in Germany.
 - **Finland and Ireland have the most full-time home workers**, with about one worker in five usually working from home.
 
 ## Data
 
 - `data/work-from-home.csv`: one row per country per year: the share of employed people aged 15 to 64 who usually, sometimes and never work from home, the share who usually do for women and men, and Eurostat's notes on breaks in the series and less reliable figures. It covers the EU, the euro area, the 27 member states, and Iceland, Norway, Switzerland, the United Kingdom (to 2019), Türkiye and Western Balkan countries where Eurostat has figures.
 
-The figures come from the EU Labour Force Survey, which asks people in work how often they worked at home in the previous four weeks. A new EU survey law in 2021 changed the questions, breaking the series that year, so the jump from 2020 to 2021 is partly a change of method; other breaks in some countries and years are marked in the notes column.
+The figures come from the EU Labour Force Survey, which asks people in work how often they worked at home in the previous four weeks. A new EU survey law in 2021 changed the questions, breaking the series that year, so figures from 2021 on are not fully comparable with earlier years, including the comparisons with 2019 above; other breaks in some countries and years are marked in the notes column.
 
 ## Source and licence
 
