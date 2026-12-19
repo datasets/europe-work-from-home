@@ -127,10 +127,7 @@
         ],
         "mark": {
           "type": "line",
-          "strokeWidth": 2.5,
-          "point": {
-            "size": 18
-          }
+          "strokeWidth": 2.5
         },
         "encoding": {
           "x": {
@@ -166,7 +163,7 @@
               ],
               "range": [
                 "#111827",
-                "#c2410c"
+                "#8b929d"
               ]
             }
           },
